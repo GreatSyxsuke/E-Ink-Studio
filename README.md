@@ -71,6 +71,15 @@ Use it as the standalone **Stamp** layout, or switch on **Stamp over the current
 - Accent rule and hairline border
 - **Extras:** auto text color, lock-screen safe-zone guide, paper grain
 
+### Damage
+
+Make the screen look broken: a fun sleep screen that makes people think the device is cracked.
+
+- **Cracked**: the screen breaks into angular pieces around an impact point, and each piece fails in its own way (smeared or frozen rows, shifted, striped, stuck black or white, inverted, or static). Dead lines run out to the edges.
+- **Glitch**: digital corruption, with shifted slices, blocky chunks, inverted bands, static and scanlines.
+- **Strength** goes from a few small cracks up to a fully wrecked screen at 100. **Re-roll damage** gives a new layout at the same strength.
+- Use an **E-ink render** setting (1-bit Atkinson or Floyd) so the fine lines stay sharp on the device.
+
 ### Photos
 Load a JPG/PNG/WebP and it's converted to grayscale and sized to the preset.
 
