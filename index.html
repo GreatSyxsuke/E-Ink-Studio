@@ -683,7 +683,7 @@ stay hungry.</textarea>
     // New presets go at the end: saved looks and settings codes store the list position,
     // so inserting earlier would switch old looks to a different device. MENU_ORDER sets where they show.
     {name:"iPhone Duo (inner, open)", w:1878, h:2670},
-    {name:"iPhone Duo (outer, closed)", w:1398, h:2034}
+    {name:"iPhone Duo (outer, closed)", w:1371, h:2034}
   ];
   var MENU_ORDER=[0,1,2,3,4,5,6,7,8,9,10,11,12,15,16,13,14];
 
@@ -1974,7 +1974,7 @@ stay hungry.</textarea>
     var n=PRESETS[state.presetIdx].name;
     if(/^XTEink/.test(n)) return {fmt:"bmp24", hint:"XTEink: export BMP, copy it to the reader, then set it as your custom sleep screen."};
     if(/^Kobo/.test(n)) return {fmt:"png", hint:"Kobo: export PNG, connect by USB and drop it in the “.kobo/screensaver” folder, then turn on “Show current read” and “Show book covers full screen.”"};
-    if(/^iPhone Duo/.test(n)) return {fmt:"png", hint:"iPhone Duo: export PNG and save it to Photos, then set it as the wallpaper. Each screen has its own size, so make one for the inner display and one for the outer. Turn on the lock-screen guide in Finish → Extras to keep text clear of the clock."};
+    if(/^iPhone Duo/.test(n)) return {fmt:"png", hint:"iPhone Duo: export PNG and save it to Photos, then set it as the wallpaper. Each screen has its own size, so make one for the inner display and one for the outer. Turn on the lock-screen guide in Finish → Extras to keep text clear of the clock. iOS may open the image zoomed in — pinch out until just before it offers to extend the photo, then tap Done."};
     return {fmt:null, hint:""};
   }
   function updateExportHint(){
@@ -2611,8 +2611,9 @@ stay hungry.</textarea>
   });
 
   // ---------- Version, changelog & share image ----------
-  var VERSION="1.17";
+  var VERSION="1.18";
   var CHANGELOG=[
+    ["1.18","iPhone Duo outer preset corrected to 1371×2034, the size the screen actually reports, plus a tip for when iOS opens the wallpaper zoomed in."],
     ["1.17","Lock-screen guide now matches the iPhone Duo's outer screen: clock at the top, buttons down the right, widgets and home bar at the bottom."],
     ["1.16","iPhone Duo presets for the inner (1878×2670) and outer (1398×2034) displays."],
     ["1.15","Damage effects in Finish: a broken e-ink panel (frozen and smeared rows, dead lines, the screen breaks into angular pieces along the cracks, each failing differently) or a digital glitch, with a strength slider and Re-roll. At full strength the whole screen is wrecked."],
