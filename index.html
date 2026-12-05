@@ -1443,18 +1443,36 @@ stay hungry.</textarea>
     var dash=Math.round(w*0.02);
     g.setLineDash([dash,Math.round(dash*0.7)]);
     var pad=Math.round(w*0.06);
-    var zones=[
-      {y:h*0.10,h:h*0.16,label:"CLOCK / DATE"},
-      {y:h*0.27,h:h*0.10,label:"WIDGETS"},
-      {y:h*0.86,h:h*0.11,label:"HOME BAR / BUTTONS"}
-    ];
-    zones.forEach(function(z){ g.fillRect(pad,z.y,w-pad*2,z.h); g.strokeRect(pad,z.y,w-pad*2,z.h); });
+    var zones;
+    // iPhone Duo outer screen, measured from the real lock screen (portrait only).
+    if(/^iPhone Duo \(outer/.test(PRESETS[state.presetIdx].name) && h>w){
+      zones=[
+        {x:w*0.62,w:w*0.36,y:0,h:h*0.05,label:"STATUS"},
+        {x:pad,w:w-pad*2,y:h*0.06,h:h*0.19,label:"CLOCK / DATE"},
+        {x:w*0.80,w:w*0.17,y:h*0.75,h:h*0.21,label:"BUTTONS",vertical:true},
+        {x:w*0.15,w:w*0.60,y:h*0.875,h:h*0.08,label:"WIDGETS"},
+        {x:w*0.30,w:w*0.40,y:h*0.965,h:h*0.03,label:"HOME BAR",small:true}
+      ];
+    } else {
+      zones=[
+        {y:h*0.10,h:h*0.16,label:"CLOCK / DATE"},
+        {y:h*0.27,h:h*0.10,label:"WIDGETS"},
+        {y:h*0.86,h:h*0.11,label:"HOME BAR / BUTTONS"}
+      ];
+      zones.forEach(function(z){ z.x=pad; z.w=w-pad*2; });
+    }
+    zones.forEach(function(z){ g.fillRect(z.x,z.y,z.w,z.h); g.strokeRect(z.x,z.y,z.w,z.h); });
     g.setLineDash([]);
     g.fillStyle="rgba(194,65,12,.95)";
     g.textAlign="center"; g.textBaseline="middle";
     var lf=Math.max(12,Math.round(w*0.032));
-    g.font="700 "+lf+"px "+FONTS.geo;
-    zones.forEach(function(z){ g.fillText(z.label, w/2, z.y+z.h/2); });
+    zones.forEach(function(z){
+      var f=z.small?Math.round(lf*0.6):lf;
+      g.font="700 "+f+"px "+FONTS.geo;
+      var cx=z.x+z.w/2, cy=z.y+z.h/2;
+      if(z.vertical){ g.save(); g.translate(cx,cy); g.rotate(-Math.PI/2); g.fillText(z.label,0,0); g.restore(); }
+      else g.fillText(z.label, cx, cy);
+    });
     g.restore();
   }
 
@@ -2593,8 +2611,9 @@ stay hungry.</textarea>
   });
 
   // ---------- Version, changelog & share image ----------
-  var VERSION="1.16";
+  var VERSION="1.17";
   var CHANGELOG=[
+    ["1.17","Lock-screen guide now matches the iPhone Duo's outer screen: clock at the top, buttons down the right, widgets and home bar at the bottom."],
     ["1.16","iPhone Duo presets for the inner (1878×2670) and outer (1398×2034) displays."],
     ["1.15","Damage effects in Finish: a broken e-ink panel (frozen and smeared rows, dead lines, the screen breaks into angular pieces along the cracks, each failing differently) or a digital glitch, with a strength slider and Re-roll. At full strength the whole screen is wrecked."],
     ["1.14","Split two-page spreads into halves (with manga order), rotate any photo or page, and Share all pages at once on iPhone."],
