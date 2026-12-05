@@ -679,8 +679,13 @@ stay hungry.</textarea>
     {name:"Supernote A5 X", w:1404, h:1872},
     {name:"Phone lock screen (grayscale)", w:1179, h:2556},
     {name:"Square 1:1", w:1600, h:1600},
-    {name:"Custom…", w:1404, h:1872, custom:true}
+    {name:"Custom…", w:1404, h:1872, custom:true},
+    // New presets go at the end: saved looks and settings codes store the list position,
+    // so inserting earlier would switch old looks to a different device. MENU_ORDER sets where they show.
+    {name:"iPhone Duo (inner, open)", w:1878, h:2670},
+    {name:"iPhone Duo (outer, closed)", w:1398, h:2034}
   ];
+  var MENU_ORDER=[0,1,2,3,4,5,6,7,8,9,10,11,12,15,16,13,14];
 
   var FONTS = {
     serif:'"Didot","Bodoni 72","Iowan Old Style",Baskerville,"Palatino Linotype",Georgia,serif',
@@ -726,8 +731,10 @@ stay hungry.</textarea>
   var canvasB = $("#previewB");
 
   var presetSel = $("#preset");
-  PRESETS.forEach(function(p,i){
-    var o=document.createElement("option");
+  // Any preset missing from MENU_ORDER is still listed, just at the end.
+  PRESETS.forEach(function(p,i){ if(MENU_ORDER.indexOf(i)<0) MENU_ORDER.push(i); });
+  MENU_ORDER.forEach(function(i){
+    var p=PRESETS[i], o=document.createElement("option");
     o.value=i; o.textContent=p.custom?p.name:(p.name+" — "+p.w+"×"+p.h);
     presetSel.appendChild(o);
   });
@@ -1949,6 +1956,7 @@ stay hungry.</textarea>
     var n=PRESETS[state.presetIdx].name;
     if(/^XTEink/.test(n)) return {fmt:"bmp24", hint:"XTEink: export BMP, copy it to the reader, then set it as your custom sleep screen."};
     if(/^Kobo/.test(n)) return {fmt:"png", hint:"Kobo: export PNG, connect by USB and drop it in the “.kobo/screensaver” folder, then turn on “Show current read” and “Show book covers full screen.”"};
+    if(/^iPhone Duo/.test(n)) return {fmt:"png", hint:"iPhone Duo: export PNG and save it to Photos, then set it as the wallpaper. Each screen has its own size, so make one for the inner display and one for the outer. Turn on the lock-screen guide in Finish → Extras to keep text clear of the clock."};
     return {fmt:null, hint:""};
   }
   function updateExportHint(){
@@ -2585,8 +2593,9 @@ stay hungry.</textarea>
   });
 
   // ---------- Version, changelog & share image ----------
-  var VERSION="1.15";
+  var VERSION="1.16";
   var CHANGELOG=[
+    ["1.16","iPhone Duo presets for the inner (1878×2670) and outer (1398×2034) displays."],
     ["1.15","Damage effects in Finish: a broken e-ink panel (frozen and smeared rows, dead lines, the screen breaks into angular pieces along the cracks, each failing differently) or a digital glitch, with a strength slider and Re-roll. At full strength the whole screen is wrecked."],
     ["1.14","Split two-page spreads into halves (with manga order), rotate any photo or page, and Share all pages at once on iPhone."],
     ["1.13","Margin trim now works on scanned pages: it reads each page's own paper colour and skips scanner borders and spine shadows. Clearer iPhone instructions for Save this app."],
